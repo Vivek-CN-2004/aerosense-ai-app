@@ -16,26 +16,20 @@ function ComparisonColumn({ city, onCityChange }: { city: string; onCityChange: 
   const [searchCity, setSearchCity] = useState(city);
 
   useEffect(() => {
-    async function fetchData() {
+    async function fetchData(currentCity: string) {
       setIsLoading(true);
-      const result = await getAqiDataForCity(searchCity);
+      const result = await getAqiDataForCity(currentCity);
       setData(result);
       setIsLoading(false);
     }
-    fetchData();
-  }, [searchCity]);
+    fetchData(city);
+  }, [city]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     onCityChange(searchCity);
   };
   
-  // This useEffect was removed in a previous attempt, but it's needed to update the local search input when the parent state changes.
-  useEffect(() => {
-    setSearchCity(city);
-  }, [city]);
-
-
   return (
     <div className="flex flex-col gap-4">
       <form onSubmit={handleSearch} className="flex gap-2">
