@@ -19,19 +19,19 @@ const generateAqiData = (city: string, aqi: number, pollutants: AqiData['polluta
 
 const mockAqiData: AqiData[] = [
   generateAqiData('Bengaluru', 142, 
-    [{ name: 'PM2.5', value: 55, unit: 'µg/m³' }, { name: 'NO2', value: 25, unit: 'ppb' }],
+    [{ name: 'PM2.5', value: 55, unit: 'µg/m³' }, { name: 'NO2', value: 25, unit: 'ppb' }, { name: 'O3', value: 30, unit: 'ppb' }],
     'PM2.5, NO₂'
   ),
   generateAqiData('Mysore', 95, 
-    [{ name: 'PM2.5', value: 35, unit: 'µg/m³' }, { name: 'O3', value: 45, unit: 'ppb' }],
+    [{ name: 'PM2.5', value: 35, unit: 'µg/m³' }, { name: 'O3', value: 45, unit: 'ppb' }, { name: 'SO2', value: 5, unit: 'ppb' }],
     'PM2.5, O₃'
   ),
   generateAqiData('Delhi', 312, 
-    [{ name: 'PM2.5', value: 262, unit: 'µg/m³' }, { name: 'PM10', value: 380, unit: 'µg/m³' }, { name: 'Pb', value: 0.8, unit: 'µg/m³' }],
+    [{ name: 'PM2.5', value: 262, unit: 'µg/m³' }, { name: 'PM10', value: 380, unit: 'µg/m³' }, { name: 'Pb', value: 0.8, unit: 'µg/m³' }, { name: 'CO', value: 2.1, unit: 'ppm' }],
     'PM2.5, PM10, Pb'
   ),
   generateAqiData('New York', 45, 
-    [{ name: 'O3', value: 30, unit: 'ppb' }, { name: 'CO', value: 0.5, unit: 'ppm' }],
+    [{ name: 'O3', value: 30, unit: 'ppb' }, { name: 'CO', value: 0.5, unit: 'ppm' }, { name: 'NO2', value: 10, unit: 'ppb' }],
     'O₃'
   ),
   generateAqiData('London', 78, 
@@ -39,47 +39,47 @@ const mockAqiData: AqiData[] = [
     'NO₂, PM10, SO₂'
   ),
   generateAqiData('Kanpur', 280, 
-    [{ name: 'PM2.5', value: 230, unit: 'µg/m³' }, { name: 'SO2', value: 15, unit: 'ppb' }, { name: 'Pb', value: 1.2, unit: 'µg/m³' }],
+    [{ name: 'PM2.5', value: 230, unit: 'µg/m³' }, { name: 'SO2', value: 15, unit: 'ppb' }, { name: 'Pb', value: 1.2, unit: 'µg/m³' }, { name: 'NO2', value: 50, unit: 'ppb' }],
     'PM2.5, SO₂, Pb'
   ),
   generateAqiData('Lucknow', 251, 
-    [{ name: 'PM2.5', value: 201, unit: 'µg/m³' }, { name: 'O3', value: 60, unit: 'ppb' }],
+    [{ name: 'PM2.5', value: 201, unit: 'µg/m³' }, { name: 'O3', value: 60, unit: 'ppb' }, { name: 'CO', value: 1.8, unit: 'ppm' }],
     'PM2.5, O₃'
   ),
   generateAqiData('Mumbai', 198, 
-    [{ name: 'PM10', value: 150, unit: 'µg/m³' }, { name: 'CO', value: 1.2, unit: 'ppm' }, { name: 'CO2', value: 450, unit: 'ppm' }],
+    [{ name: 'PM10', value: 150, unit: 'µg/m³' }, { name: 'CO', value: 1.2, unit: 'ppm' }, { name: 'CO2', value: 450, unit: 'ppm' }, { name: 'SO2', value: 12, unit: 'ppb' }],
     'PM10, CO, CO₂'
   ),
   generateAqiData('Patna', 170, 
-    [{ name: 'PM2.5', value: 90, unit: 'µg/m³' }, { name: 'NO2', value: 35, unit: 'ppb' }],
+    [{ name: 'PM2.5', value: 90, unit: 'µg/m³' }, { name: 'NO2', value: 35, unit: 'ppb' }, { name: 'PM10', value: 110, unit: 'µg/m³' }],
     'PM2.5, NO₂'
   ),
   generateAqiData('Kolkata', 188,
-    [{ name: 'PM2.5', value: 120, unit: 'µg/m³' }, { name: 'SO2', value: 10, unit: 'ppb' }],
+    [{ name: 'PM2.5', value: 120, unit: 'µg/m³' }, { name: 'SO2', value: 10, unit: 'ppb' }, { name: 'O3', value: 40, unit: 'ppb' }],
     'PM2.5, SO₂'
   ),
   generateAqiData('Chennai', 110,
-    [{ name: 'PM10', value: 80, unit: 'µg/m³' }, { name: 'NO2', value: 30, unit: 'ppb' }],
+    [{ name: 'PM10', value: 80, unit: 'µg/m³' }, { name: 'NO2', value: 30, unit: 'ppb' }, { name: 'PM2.5', value: 45, unit: 'µg/m³' }],
     'PM10, NO₂'
   ),
   generateAqiData('Hyderabad', 135,
-    [{ name: 'PM2.5', value: 50, unit: 'µg/m³' }, { name: 'O3', value: 55, unit: 'ppb' }],
+    [{ name: 'PM2.5', value: 50, unit: 'µg/m³' }, { name: 'O3', value: 55, unit: 'ppb' }, { name: 'NO2', value: 22, unit: 'ppb' }],
     'PM2.5, O₃'
   ),
   generateAqiData('Ahmedabad', 225,
-    [{ name: 'PM10', value: 200, unit: 'µg/m³' }, { name: 'CO', value: 1.5, unit: 'ppm' }],
+    [{ name: 'PM10', value: 200, unit: 'µg/m³' }, { name: 'CO', value: 1.5, unit: 'ppm' }, { name: 'SO2', value: 18, unit: 'ppb' }],
     'PM10, CO'
   ),
   generateAqiData('Pune', 105,
-    [{ name: 'PM2.5', value: 40, unit: 'µg/m³' }, { name: 'NO2', value: 28, unit: 'ppb' }],
+    [{ name: 'PM2.5', value: 40, unit: 'µg/m³' }, { name: 'NO2', value: 28, unit: 'ppb' }, { name: 'PM10', value: 60, unit: 'µg/m³' }],
     'PM2.5, NO₂'
   ),
   generateAqiData('Jaipur', 160,
-    [{ name: 'PM10', value: 130, unit: 'µg/m³' }, { name: 'O3', value: 65, unit: 'ppb' }],
+    [{ name: 'PM10', value: 130, unit: 'µg/m³' }, { name: 'O3', value: 65, unit: 'ppb' }, { name: 'CO', value: 1.0, unit: 'ppm' }],
     'PM10, O₃'
   ),
   generateAqiData('San Francisco', 30, 
-    [{ name: 'O3', value: 20, unit: 'ppb' }, { name: 'CO', value: 0.3, unit: 'ppm' }],
+    [{ name: 'O3', value: 20, unit: 'ppb' }, { name: 'CO', value: 0.3, unit: 'ppm' }, { name: 'PM2.5', value: 8, unit: 'µg/m³' }],
     'O₃'
   )
 ];
