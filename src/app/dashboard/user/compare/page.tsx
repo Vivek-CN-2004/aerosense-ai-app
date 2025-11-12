@@ -83,12 +83,11 @@ export default function ComparePage() {
     setLoading2(false);
   };
   
-    // Initial fetch
-    useEffect(() => {
-        handleSearch1(city1);
-        handleSearch2(city2);
+  useEffect(() => {
+    handleSearch1('Bengaluru');
+    handleSearch2('Delhi');
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+  }, []);
 
   return (
     <div>
