@@ -22,6 +22,10 @@ const mockAqiData: AqiData[] = [
     [{ name: 'PM2.5', value: 55, unit: 'µg/m³' }, { name: 'NO2', value: 25, unit: 'ppb' }],
     'PM2.5, NO₂'
   ),
+  generateAqiData('Mysore', 95, 
+    [{ name: 'PM2.5', value: 35, unit: 'µg/m³' }, { name: 'O3', value: 45, unit: 'ppb' }],
+    'PM2.5, O₃'
+  ),
   generateAqiData('Delhi', 312, 
     [{ name: 'PM2.5', value: 262, unit: 'µg/m³' }, { name: 'PM10', value: 380, unit: 'µg/m³' }, { name: 'Pb', value: 0.8, unit: 'µg/m³' }],
     'PM2.5, PM10, Pb'
