@@ -70,6 +70,7 @@ export default function ComparePage() {
   const [data2, setData2] = useState<AqiData | null>(null);
   const [loading1, setLoading1] = useState(true);
   const [loading2, setLoading2] = useState(true);
+  const [isClient, setIsClient] = useState(false);
   
   const handleSearch1 = async (city: string) => {
     setCity1(city);
@@ -88,6 +89,8 @@ export default function ComparePage() {
   };
   
   useEffect(() => {
+    setIsClient(true);
+    
     const fetchInitialData = async () => {
         setLoading1(true);
         setLoading2(true);
@@ -103,6 +106,10 @@ export default function ComparePage() {
 
     fetchInitialData();
   }, []);
+
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <div>
