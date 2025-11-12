@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -64,8 +64,8 @@ export default function ComparePage() {
   const [city2, setCity2] = useState('Delhi');
   const [data1, setData1] = useState<AqiData | null>(null);
   const [data2, setData2] = useState<AqiData | null>(null);
-  const [loading1, setLoading1] = useState(false);
-  const [loading2, setLoading2] = useState(false);
+  const [loading1, setLoading1] = useState(true);
+  const [loading2, setLoading2] = useState(true);
 
   const handleSearch1 = async (city: string) => {
     setCity1(city);
@@ -84,10 +84,11 @@ export default function ComparePage() {
   };
   
     // Initial fetch
-    useState(() => {
+    useEffect(() => {
         handleSearch1(city1);
         handleSearch2(city2);
-    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
   return (
     <div>
