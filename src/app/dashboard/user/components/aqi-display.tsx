@@ -1,4 +1,3 @@
-
 'use client';
 import type { AqiData, HealthRecs, Pollutant } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -39,20 +38,22 @@ function parseRecommendations(text: string) {
 
 export function AqiDisplay({ data, recs }: { data: AqiData; recs: HealthRecs | null }) {
     const [isClient, setIsClient] = useState(false);
+    const [weeklyData, setWeeklyData] = useState<any[]>([]);
 
     useEffect(() => {
         setIsClient(true);
-    }, []);
-
-    const weeklyData = [
-        { date: 'Mon', aqi: Math.max(10, data.aqi - 30 + Math.random() * 10) },
-        { date: 'Tue', aqi: Math.max(10, data.aqi - 20 + Math.random() * 5) },
-        { date: 'Wed', aqi: Math.max(10, data.aqi - 10 + Math.random() * 15) },
-        { date: 'Thu', aqi: Math.max(10, data.aqi - 5 + Math.random() * 10) },
-        { date: 'Fri', aqi: Math.max(10, data.aqi - 15 + Math.random() * 20) },
-        { date: 'Sat', aqi: Math.max(10, data.aqi + 5 + Math.random() * 5) },
-        { date: 'Sun', aqi: data.aqi },
-    ];
+        const generatedData = [
+            { date: 'Mon', aqi: Math.max(10, data.aqi - 30 + Math.random() * 10) },
+            { date: 'Tue', aqi: Math.max(10, data.aqi - 20 + Math.random() * 5) },
+            { date: 'Wed', aqi: Math.max(10, data.aqi - 10 + Math.random() * 15) },
+            { date: 'Thu', aqi: Math.max(10, data.aqi - 5 + Math.random() * 10) },
+            { date: 'Fri', aqi: Math.max(10, data.aqi - 15 + Math.random() * 20) },
+            { date: 'Sat', aqi: Math.max(10, data.aqi + 5 + Math.random() * 5) },
+            { date: 'Sun', aqi: data.aqi },
+        ];
+        setWeeklyData(generatedData);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [data.aqi]);
   
   return (
     <Card className="w-full max-w-4xl mx-auto shadow-2xl">
