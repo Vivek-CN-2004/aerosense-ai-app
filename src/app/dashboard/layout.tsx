@@ -15,9 +15,9 @@ import { Logo } from '@/components/logo';
 import { Button } from '@/components/ui/button';
 import { adminNavItems, userNavItems, type NavItem } from '@/config/site';
 import { cn } from '@/lib/utils';
-import { Menu, Search } from 'lucide-react';
-import { Input } from '@/components/ui/input';
+import { Menu } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { UserNav } from '@/components/user-nav';
 
 function MobileNav({
   navItems,
@@ -110,18 +110,8 @@ export default function DashboardLayout({
               </SheetContent>
             </Sheet>
 
-            <div className="w-full flex-1">
-              <form>
-                <div className="relative">
-                  <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    type="search"
-                    placeholder="Search..."
-                    className="w-full appearance-none bg-background pl-8 shadow-none md:w-2/3 lg:w-1/3"
-                  />
-                </div>
-              </form>
-            </div>
+            <div className="w-full flex-1" />
+            <UserNav />
           </header>
           <main className="flex-1 overflow-auto p-4 lg:p-6 bg-background">
             {children}

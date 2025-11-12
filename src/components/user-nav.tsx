@@ -17,7 +17,7 @@ export function UserNav() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-8 w-8 rounded-full">
           <Avatar className="h-9 w-9">
-            <AvatarImage data-ai-hint="person" src="https://picsum.photos/seed/user-avatar/40/40" alt="@shadcn" />
+            <AvatarImage data-ai-hint="person" src="https://picsum.photos/seed/user-avatar/40/40" alt="User avatar" />
             <AvatarFallback>U</AvatarFallback>
           </Avatar>
         </Button>
