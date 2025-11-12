@@ -54,6 +54,30 @@ const mockAqiData: AqiData[] = [
     [{ name: 'PM2.5', value: 90, unit: 'µg/m³' }, { name: 'NO2', value: 35, unit: 'ppb' }],
     'PM2.5, NO₂'
   ),
+  generateAqiData('Kolkata', 188,
+    [{ name: 'PM2.5', value: 120, unit: 'µg/m³' }, { name: 'SO2', value: 10, unit: 'ppb' }],
+    'PM2.5, SO₂'
+  ),
+  generateAqiData('Chennai', 110,
+    [{ name: 'PM10', value: 80, unit: 'µg/m³' }, { name: 'NO2', value: 30, unit: 'ppb' }],
+    'PM10, NO₂'
+  ),
+  generateAqiData('Hyderabad', 135,
+    [{ name: 'PM2.5', value: 50, unit: 'µg/m³' }, { name: 'O3', value: 55, unit: 'ppb' }],
+    'PM2.5, O₃'
+  ),
+  generateAqiData('Ahmedabad', 225,
+    [{ name: 'PM10', value: 200, unit: 'µg/m³' }, { name: 'CO', value: 1.5, unit: 'ppm' }],
+    'PM10, CO'
+  ),
+  generateAqiData('Pune', 105,
+    [{ name: 'PM2.5', value: 40, unit: 'µg/m³' }, { name: 'NO2', value: 28, unit: 'ppb' }],
+    'PM2.5, NO₂'
+  ),
+  generateAqiData('Jaipur', 160,
+    [{ name: 'PM10', value: 130, unit: 'µg/m³' }, { name: 'O3', value: 65, unit: 'ppb' }],
+    'PM10, O₃'
+  ),
   generateAqiData('San Francisco', 30, 
     [{ name: 'O3', value: 20, unit: 'ppb' }, { name: 'CO', value: 0.3, unit: 'ppm' }],
     'O₃'
