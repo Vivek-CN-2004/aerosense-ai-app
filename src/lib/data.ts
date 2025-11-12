@@ -125,3 +125,30 @@ export async function addAlert(message: string): Promise<Alert> {
     mockAlerts.unshift(newAlert);
     return newAlert;
 }
+
+
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+const generateMonthlyTrend = (baseAqi: number) => {
+  return months.map(month => ({
+    month,
+    aqi: Math.max(20, Math.floor(baseAqi + (Math.random() - 0.5) * 80)),
+  }));
+};
+
+
+const mockTrendData = mockAqiData.reduce((acc, cityData) => {
+  acc[cityData.city] = generateMonthlyTrend(cityData.aqi);
+  return acc;
+}, {} as Record<string, { month: string; aqi: number }[]>);
+
+
+export async function getCityTrendData(city: string): Promise<{ month: string; aqi: number }[] | null> {
+  await new Promise(resolve => setTimeout(resolve, 200));
+  return mockTrendData[city] || null;
+}
+
+export async function getAllCities(): Promise<string[]> {
+  await new Promise(resolve => setTimeout(resolve, 100));
+  return mockAqiData.map(c => c.city);
+}
