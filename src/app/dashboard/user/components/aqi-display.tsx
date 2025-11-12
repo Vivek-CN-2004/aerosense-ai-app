@@ -46,11 +46,10 @@ const chartConfig = {
 
 
 export function AqiDisplay({ data, recs }: { data: AqiData; recs: HealthRecs | null }) {
-    const [isClient, setIsClient] = useState(false);
     const [weeklyData, setWeeklyData] = useState<any[]>([]);
+    const [clientTime, setClientTime] = useState('');
 
     useEffect(() => {
-        setIsClient(true);
         if (data && data.aqi) {
             const generatedData = [
                 { date: 'Mon', aqi: Math.max(10, data.aqi - 30 + Math.random() * 10) },
@@ -63,8 +62,9 @@ export function AqiDisplay({ data, recs }: { data: AqiData; recs: HealthRecs | n
             ];
             setWeeklyData(generatedData);
         }
+        setClientTime(new Date(data.recordedAt).toLocaleTimeString());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [data.aqi]);
+    }, [data.aqi, data.recordedAt]);
   
   return (
     <Card className="w-full max-w-4xl mx-auto shadow-2xl">
@@ -79,7 +79,7 @@ export function AqiDisplay({ data, recs }: { data: AqiData; recs: HealthRecs | n
                 <p className="text-sm text-muted-foreground">Main Pollutants</p>
                 <p className="text-2xl font-bold">{data.mainPollutants}</p>
                  <p className="text-xs text-muted-foreground mt-2">
-                    Last updated: {isClient ? new Date(data.recordedAt).toLocaleTimeString() : ''}
+                    Last updated: {clientTime}
                 </p>
             </div>
         </div>
