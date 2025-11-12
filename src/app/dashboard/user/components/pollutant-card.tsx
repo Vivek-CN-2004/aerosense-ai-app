@@ -1,15 +1,17 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import type { Pollutant } from '@/lib/types';
-import { Eye, Droplets, Wind, Cloud, Flame } from 'lucide-react';
+import { Eye, Droplets, Wind, Cloud, Flame, Biohazard, Beaker } from 'lucide-react';
 
-const pollutantIcons = {
+const pollutantIcons: Record<Pollutant['name'], React.ReactNode> = {
   'PM2.5': <Eye className="w-5 h-5" />,
   'PM10': <Cloud className="w-5 h-5" />,
   'O3': <Wind className="w-5 h-5" />,
   'NO2': <Flame className="w-5 h-5" />,
   'SO2': <Droplets className="w-5 h-5" />,
   'CO': <Cloud className="w-5 h-5" />,
+  'CO2': <Beaker className="w-5 h-5" />,
+  'Pb': <Biohazard className="w-5 h-5 text-destructive" />,
 };
 
 export function PollutantCard({ pollutant, className }: { pollutant: Pollutant; className?: string }) {

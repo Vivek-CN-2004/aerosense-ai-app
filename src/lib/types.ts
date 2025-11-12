@@ -1,5 +1,5 @@
 export interface Pollutant {
-  name: 'PM2.5' | 'PM10' | 'O3' | 'NO2' | 'SO2' | 'CO';
+  name: 'PM2.5' | 'PM10' | 'O3' | 'NO2' | 'SO2' | 'CO' | 'CO2' | 'Pb';
   value: number;
   unit: string;
 }

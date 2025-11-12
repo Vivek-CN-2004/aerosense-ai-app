@@ -23,28 +23,28 @@ const mockAqiData: AqiData[] = [
     'PM2.5, NO₂'
   ),
   generateAqiData('Delhi', 312, 
-    [{ name: 'PM2.5', value: 262, unit: 'µg/m³' }, { name: 'PM10', value: 380, unit: 'µg/m³' }],
-    'PM2.5, PM10'
+    [{ name: 'PM2.5', value: 262, unit: 'µg/m³' }, { name: 'PM10', value: 380, unit: 'µg/m³' }, { name: 'Pb', value: 0.8, unit: 'µg/m³' }],
+    'PM2.5, PM10, Pb'
   ),
   generateAqiData('New York', 45, 
     [{ name: 'O3', value: 30, unit: 'ppb' }, { name: 'CO', value: 0.5, unit: 'ppm' }],
     'O₃'
   ),
   generateAqiData('London', 78, 
-    [{ name: 'NO2', value: 40, unit: 'ppb' }, { name: 'PM10', value: 22, unit: 'µg/m³' }],
-    'NO₂, PM10'
+    [{ name: 'NO2', value: 40, unit: 'ppb' }, { name: 'PM10', value: 22, unit: 'µg/m³' }, { name: 'SO2', value: 5, unit: 'ppb' }],
+    'NO₂, PM10, SO₂'
   ),
   generateAqiData('Kanpur', 280, 
-    [{ name: 'PM2.5', value: 230, unit: 'µg/m³' }, { name: 'SO2', value: 15, unit: 'ppb' }],
-    'PM2.5'
+    [{ name: 'PM2.5', value: 230, unit: 'µg/m³' }, { name: 'SO2', value: 15, unit: 'ppb' }, { name: 'Pb', value: 1.2, unit: 'µg/m³' }],
+    'PM2.5, SO₂, Pb'
   ),
   generateAqiData('Lucknow', 251, 
     [{ name: 'PM2.5', value: 201, unit: 'µg/m³' }, { name: 'O3', value: 60, unit: 'ppb' }],
     'PM2.5, O₃'
   ),
   generateAqiData('Mumbai', 198, 
-    [{ name: 'PM10', value: 150, unit: 'µg/m³' }, { name: 'CO', value: 1.2, unit: 'ppm' }],
-    'PM10, CO'
+    [{ name: 'PM10', value: 150, unit: 'µg/m³' }, { name: 'CO', value: 1.2, unit: 'ppm' }, { name: 'CO2', value: 450, unit: 'ppm' }],
+    'PM10, CO, CO₂'
   ),
   generateAqiData('Patna', 170, 
     [{ name: 'PM2.5', value: 90, unit: 'µg/m³' }, { name: 'NO2', value: 35, unit: 'ppb' }],
