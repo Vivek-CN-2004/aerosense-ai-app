@@ -33,6 +33,7 @@ function Section({ icon, title, children }: { icon: React.ReactNode, title: stri
 }
 
 function parseRecommendations(text: string) {
+    if (!text) return [];
     return text.split('\n').map(item => item.trim().replace(/^- /, '')).filter(Boolean);
 }
 
@@ -42,16 +43,18 @@ export function AqiDisplay({ data, recs }: { data: AqiData; recs: HealthRecs | n
 
     useEffect(() => {
         setIsClient(true);
-        const generatedData = [
-            { date: 'Mon', aqi: Math.max(10, data.aqi - 30 + Math.random() * 10) },
-            { date: 'Tue', aqi: Math.max(10, data.aqi - 20 + Math.random() * 5) },
-            { date: 'Wed', aqi: Math.max(10, data.aqi - 10 + Math.random() * 15) },
-            { date: 'Thu', aqi: Math.max(10, data.aqi - 5 + Math.random() * 10) },
-            { date: 'Fri', aqi: Math.max(10, data.aqi - 15 + Math.random() * 20) },
-            { date: 'Sat', aqi: Math.max(10, data.aqi + 5 + Math.random() * 5) },
-            { date: 'Sun', aqi: data.aqi },
-        ];
-        setWeeklyData(generatedData);
+        if (data && data.aqi) {
+            const generatedData = [
+                { date: 'Mon', aqi: Math.max(10, data.aqi - 30 + Math.random() * 10) },
+                { date: 'Tue', aqi: Math.max(10, data.aqi - 20 + Math.random() * 5) },
+                { date: 'Wed', aqi: Math.max(10, data.aqi - 10 + Math.random() * 15) },
+                { date: 'Thu', aqi: Math.max(10, data.aqi - 5 + Math.random() * 10) },
+                { date: 'Fri', aqi: Math.max(10, data.aqi - 15 + Math.random() * 20) },
+                { date: 'Sat', aqi: Math.max(10, data.aqi + 5 + Math.random() * 5) },
+                { date: 'Sun', aqi: data.aqi },
+            ];
+            setWeeklyData(generatedData);
+        }
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [data.aqi]);
   

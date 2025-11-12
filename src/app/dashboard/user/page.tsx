@@ -29,19 +29,17 @@ const LoadingSkeleton = () => (
 );
 
 export default function UserDashboardPage() {
-  const [city, setCity] = useState<string>('Bengaluru');
+  const [city, setCity] = useState<string>('');
   const [aqiData, setAqiData] = useState<AqiData | null>(null);
   const [recommendations, setRecommendations] = useState<HealthRecs | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const [suggestions, setSuggestions] = useState<string[]>([]);
 
   useEffect(() => {
-    if (city) {
-      fetchData(city);
-    } else {
-        setIsLoading(false);
-    }
+    // On initial load, fetch data for a default city
+    fetchData('Bengaluru');
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fetchData = async (targetCity: string) => {
@@ -85,7 +83,11 @@ export default function UserDashboardPage() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
+       <div className="mb-6">
+            <h1 className="text-3xl font-bold font-headline">Air Quality Dashboard</h1>
+            <p className="text-muted-foreground">Get real-time AQI data and personalized health recommendations.</p>
+        </div>
       <CitySearch onSearch={handleSearch} isLoading={isLoading} />
       
       {isLoading && <LoadingSkeleton />}
@@ -116,7 +118,7 @@ export default function UserDashboardPage() {
         <AqiDisplay data={aqiData} recs={recommendations} />
       )}
 
-      {!isLoading && !error && !aqiData && <WelcomeMessage />}
+      {!isLoading && !error && !aqiData && !city && <WelcomeMessage />}
     </div>
   );
 }
