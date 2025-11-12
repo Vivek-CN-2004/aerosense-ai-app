@@ -84,21 +84,33 @@ export default function ComparePage() {
     setIsClient(true);
   }, []);
 
-  if (!isClient) {
-    // Render nothing or a skeleton on the server
-    return null;
-  }
-
   return (
     <div>
         <div className="mb-6">
             <h1 className="text-3xl font-bold font-headline">Compare Air Quality</h1>
             <p className="text-muted-foreground">See how two cities stack up against each other in real-time.</p>
         </div>
-      <div className="grid md:grid-cols-2 gap-8">
-        <ComparisonColumn city={city1} onCityChange={setCity1} />
-        <ComparisonColumn city={city2} onCityChange={setCity2} />
-      </div>
+      {isClient ? (
+        <div className="grid md:grid-cols-2 gap-8">
+            <ComparisonColumn city={city1} onCityChange={setCity1} />
+            <ComparisonColumn city={city2} onCityChange={setCity2} />
+        </div>
+      ) : (
+        <div className="grid md:grid-cols-2 gap-8">
+            <div className="space-y-4">
+                <Skeleton className="h-12 w-full" />
+                <Skeleton className="h-48 w-full" />
+                <Skeleton className="h-24 w-full" />
+                <Skeleton className="h-24 w-full" />
+            </div>
+             <div className="space-y-4">
+                <Skeleton className="h-12 w-full" />
+                <Skeleton className="h-48 w-full" />
+                <Skeleton className="h-24 w-full" />
+                <Skeleton className="h-24 w-full" />
+            </div>
+        </div>
+      )}
     </div>
   );
 }
