@@ -8,15 +8,10 @@ import {
   Sidebar,
   SidebarHeader,
   SidebarContent,
-  SidebarFooter,
-  SidebarMenu,
   SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarTrigger,
-  SidebarInset,
+  SidebarMenu,
 } from '@/components/ui/sidebar';
 import { Logo } from '@/components/logo';
-import { UserNav } from '@/components/user-nav';
 import { Button } from '@/components/ui/button';
 import { adminNavItems, userNavItems, type NavItem } from '@/config/site';
 import { cn } from '@/lib/utils';
@@ -57,16 +52,16 @@ function DesktopNav({ navItems }: { navItems: NavItem[] }) {
     <SidebarMenu>
       {navItems.map(item => (
         <SidebarMenuItem key={item.href}>
-          <SidebarMenuButton
-            asChild
-            isActive={pathname === item.href}
-            tooltip={item.title}
+          <Link
+            href={item.href}
+            className={cn(
+              'flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary',
+              { 'text-primary bg-muted': pathname === item.href }
+            )}
           >
-            <Link href={item.href}>
-              <item.icon />
-              <span>{item.title}</span>
-            </Link>
-          </SidebarMenuButton>
+            <item.icon className="h-4 w-4" />
+            {item.title}
+          </Link>
         </SidebarMenuItem>
       ))}
     </SidebarMenu>
@@ -127,7 +122,6 @@ export default function DashboardLayout({
                 </div>
               </form>
             </div>
-            <UserNav />
           </header>
           <main className="flex-1 overflow-auto p-4 lg:p-6 bg-background">
             {children}

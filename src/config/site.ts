@@ -6,6 +6,8 @@ import {
   Users,
   Database,
   Bell,
+  BarChart,
+  ShieldAlert,
 } from 'lucide-react';
 
 export type NavItem = {
@@ -31,6 +33,11 @@ export const userNavItems: NavItem[] = [
     href: '/dashboard/user/trends',
     icon: AreaChart,
   },
+  {
+    title: 'Admin View',
+    href: '/dashboard/admin',
+    icon: ShieldAlert,
+  },
 ];
 
 export const adminNavItems: NavItem[] = [
@@ -53,5 +60,10 @@ export const adminNavItems: NavItem[] = [
     title: 'User Management',
     href: '/dashboard/admin/users',
     icon: Users,
+  },
+  {
+    title: 'User View',
+    href: '/dashboard/user',
+    icon: BarChart,
   },
 ];
