@@ -14,7 +14,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts"
-import { ChartTooltipContent } from '@/components/ui/chart';
+import { ChartContainer, ChartTooltipContent, type ChartConfig } from '@/components/ui/chart';
 import { useState, useEffect } from 'react';
 
 
@@ -36,6 +36,14 @@ function parseRecommendations(text: string) {
     if (!text) return [];
     return text.split('\n').map(item => item.trim().replace(/^- /, '')).filter(Boolean);
 }
+
+const chartConfig = {
+  aqi: {
+    label: "AQI",
+    color: "hsl(var(--chart-1))",
+  },
+} satisfies ChartConfig;
+
 
 export function AqiDisplay({ data, recs }: { data: AqiData; recs: HealthRecs | null }) {
     const [isClient, setIsClient] = useState(false);
@@ -122,21 +130,29 @@ export function AqiDisplay({ data, recs }: { data: AqiData; recs: HealthRecs | n
           <TabsContent value="trends" className="p-6">
             <h3 className="text-lg font-semibold mb-4">Last 7 Days AQI Trend</h3>
             <div className="h-[250px] w-full">
-                <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={weeklyData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+                <ChartContainer config={chartConfig} className="w-full h-full">
+                    <AreaChart accessibilityLayer data={weeklyData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                         <defs>
-                            <linearGradient id="colorAqi" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.8}/>
-                                <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
+                            <linearGradient id="fillAqi" x1="0" y1="0" x2="0" y2="1">
+                                <stop
+                                offset="5%"
+                                stopColor="var(--color-aqi)"
+                                stopOpacity={0.8}
+                                />
+                                <stop
+                                offset="95%"
+                                stopColor="var(--color-aqi)"
+                                stopOpacity={0.1}
+                                />
                             </linearGradient>
                         </defs>
                         <CartesianGrid strokeDasharray="3 3" vertical={false} />
                         <XAxis dataKey="date" />
                         <YAxis />
                         <Tooltip content={<ChartTooltipContent />} />
-                        <Area type="monotone" dataKey="aqi" stroke="hsl(var(--primary))" fill="url(#colorAqi)" />
+                        <Area type="monotone" dataKey="aqi" stroke="var(--color-aqi)" fill="url(#fillAqi)" />
                     </AreaChart>
-                </ResponsiveContainer>
+                </ChartContainer>
             </div>
           </TabsContent>
         </Tabs>
