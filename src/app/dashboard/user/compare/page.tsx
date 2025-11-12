@@ -18,6 +18,10 @@ function ComparisonColumn({ city, onSearch, isLoading, data }: { city: string; o
     onSearch(searchCity);
   };
 
+  useEffect(() => {
+    setSearchCity(city);
+  }, [city]);
+
   return (
     <div className="flex flex-col gap-4">
       <form onSubmit={handleSearch} className="flex gap-2">
@@ -64,8 +68,9 @@ export default function ComparePage() {
   const [city2, setCity2] = useState('Delhi');
   const [data1, setData1] = useState<AqiData | null>(null);
   const [data2, setData2] = useState<AqiData | null>(null);
-  const [loading1, setLoading1] = useState(true);
-  const [loading2, setLoading2] = useState(true);
+  const [loading1, setLoading1] = useState(false);
+  const [loading2, setLoading2] = useState(false);
+  const [isInitialLoad, setIsInitialLoad] = useState(true);
 
   const handleSearch1 = async (city: string) => {
     setCity1(city);
@@ -88,16 +93,18 @@ export default function ComparePage() {
         setLoading1(true);
         setLoading2(true);
         const [result1, result2] = await Promise.all([
-            getAqiDataForCity('Bengaluru'),
-            getAqiDataForCity('Delhi')
+            getAqiDataForCity(city1),
+            getAqiDataForCity(city2)
         ]);
         setData1(result1);
         setData2(result2);
         setLoading1(false);
         setLoading2(false);
+        setIsInitialLoad(false);
     };
 
     fetchInitialData();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -107,8 +114,8 @@ export default function ComparePage() {
             <p className="text-muted-foreground">See how two cities stack up against each other in real-time.</p>
         </div>
       <div className="grid md:grid-cols-2 gap-8">
-        <ComparisonColumn city={city1} onSearch={handleSearch1} isLoading={loading1} data={data1} />
-        <ComparisonColumn city={city2} onSearch={handleSearch2} isLoading={loading2} data={data2} />
+        <ComparisonColumn city={city1} onSearch={handleSearch1} isLoading={isInitialLoad || loading1} data={data1} />
+        <ComparisonColumn city={city2} onSearch={handleSearch2} isLoading={isInitialLoad || loading2} data={data2} />
       </div>
     </div>
   );
