@@ -1,0 +1,99 @@
+import type { AqiData, CityAqiData, Alert } from './types';
+import { getAqiInfo } from './utils';
+
+const generateAqiData = (city: string, aqi: number, pollutants: AqiData['pollutants'], mainPollutants: string): AqiData => {
+  const { category, className } = getAqiInfo(aqi);
+  return {
+    id: Math.floor(Math.random() * 1000),
+    city,
+    aqi,
+    category,
+    className,
+    pollutants,
+    mainPollutants,
+    recordedAt: new Date().toISOString(),
+    trend: 'rising',
+    trendReason: 'possible due to low wind speed'
+  };
+};
+
+const mockAqiData: AqiData[] = [
+  generateAqiData('Bengaluru', 142, 
+    [{ name: 'PM2.5', value: 55, unit: 'µg/m³' }, { name: 'NO2', value: 25, unit: 'ppb' }],
+    'PM2.5, NO₂'
+  ),
+  generateAqiData('Delhi', 312, 
+    [{ name: 'PM2.5', value: 262, unit: 'µg/m³' }, { name: 'PM10', value: 380, unit: 'µg/m³' }],
+    'PM2.5, PM10'
+  ),
+  generateAqiData('New York', 45, 
+    [{ name: 'O3', value: 30, unit: 'ppb' }, { name: 'CO', value: 0.5, unit: 'ppm' }],
+    'O₃'
+  ),
+  generateAqiData('London', 78, 
+    [{ name: 'NO2', value: 40, unit: 'ppb' }, { name: 'PM10', value: 22, unit: 'µg/m³' }],
+    'NO₂, PM10'
+  ),
+  generateAqiData('Kanpur', 280, 
+    [{ name: 'PM2.5', value: 230, unit: 'µg/m³' }, { name: 'SO2', value: 15, unit: 'ppb' }],
+    'PM2.5'
+  ),
+  generateAqiData('Lucknow', 251, 
+    [{ name: 'PM2.5', value: 201, unit: 'µg/m³' }, { name: 'O3', value: 60, unit: 'ppb' }],
+    'PM2.5, O₃'
+  ),
+  generateAqiData('Mumbai', 198, 
+    [{ name: 'PM10', value: 150, unit: 'µg/m³' }, { name: 'CO', value: 1.2, unit: 'ppm' }],
+    'PM10, CO'
+  ),
+  generateAqiData('Patna', 170, 
+    [{ name: 'PM2.5', value: 90, unit: 'µg/m³' }, { name: 'NO2', value: 35, unit: 'ppb' }],
+    'PM2.5, NO₂'
+  ),
+  generateAqiData('San Francisco', 30, 
+    [{ name: 'O3', value: 20, unit: 'ppb' }, { name: 'CO', value: 0.3, unit: 'ppm' }],
+    'O₃'
+  )
+];
+
+const mockAlerts: Alert[] = [
+    { id: 1, message: 'High AQI levels recorded in Delhi. Residents are advised to stay indoors.', issuedBy: 'admin', createdAt: '2023-10-27T10:00:00Z' },
+    { id: 2, message: 'Air quality in Kanpur is Very Unhealthy. Please wear N95 masks when outdoors.', issuedBy: 'admin', createdAt: '2023-10-27T11:00:00Z' },
+]
+
+
+export async function getAqiDataForCity(city: string): Promise<AqiData | null> {
+  await new Promise(resolve => setTimeout(resolve, 500)); // Simulate network delay
+  const data = mockAqiData.find(d => d.city.toLowerCase() === city.toLowerCase());
+  return data || null;
+}
+
+export async function getAllCityAqiData(): Promise<CityAqiData[]> {
+    await new Promise(resolve => setTimeout(resolve, 500));
+    return mockAqiData.map(({ city, aqi, category }) => ({ city, aqi, category }));
+}
+
+export async function getTopPollutedCities(limit: number = 5): Promise<CityAqiData[]> {
+    await new Promise(resolve => setTimeout(resolve, 500));
+    return [...mockAqiData]
+        .sort((a, b) => b.aqi - a.aqi)
+        .slice(0, limit)
+        .map(({ city, aqi, category }) => ({ city, aqi, category }));
+}
+
+export async function getAlerts(): Promise<Alert[]> {
+    await new Promise(resolve => setTimeout(resolve, 500));
+    return mockAlerts;
+}
+
+export async function addAlert(message: string): Promise<Alert> {
+    await new Promise(resolve => setTimeout(resolve, 500));
+    const newAlert: Alert = {
+        id: Math.max(...mockAlerts.map(a => a.id)) + 1,
+        message,
+        issuedBy: 'admin',
+        createdAt: new Date().toISOString()
+    };
+    mockAlerts.unshift(newAlert);
+    return newAlert;
+}
