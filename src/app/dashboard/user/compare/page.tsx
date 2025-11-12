@@ -84,9 +84,20 @@ export default function ComparePage() {
   };
   
   useEffect(() => {
-    handleSearch1('Bengaluru');
-    handleSearch2('Delhi');
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const fetchInitialData = async () => {
+        setLoading1(true);
+        setLoading2(true);
+        const [result1, result2] = await Promise.all([
+            getAqiDataForCity('Bengaluru'),
+            getAqiDataForCity('Delhi')
+        ]);
+        setData1(result1);
+        setData2(result2);
+        setLoading1(false);
+        setLoading2(false);
+    };
+
+    fetchInitialData();
   }, []);
 
   return (
