@@ -10,10 +10,11 @@ import type { AqiData } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { PollutantCard } from '../components/pollutant-card';
 
-function ComparisonColumn({ city, onCityChange }: { city: string; onCityChange: (newCity: string) => void; }) {
+function ComparisonColumn({ initialCity }: { initialCity: string; }) {
+  const [city, setCity] = useState(initialCity);
   const [data, setData] = useState<AqiData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [searchCity, setSearchCity] = useState(city);
+  const [searchCity, setSearchCity] = useState(initialCity);
 
   useEffect(() => {
     async function fetchData(currentCity: string) {
@@ -27,7 +28,7 @@ function ComparisonColumn({ city, onCityChange }: { city: string; onCityChange: 
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    onCityChange(searchCity);
+    setCity(searchCity);
   };
   
   return (
@@ -72,8 +73,6 @@ function ComparisonColumn({ city, onCityChange }: { city: string; onCityChange: 
 }
 
 export default function ComparePage() {
-  const [city1, setCity1] = useState('Bengaluru');
-  const [city2, setCity2] = useState('Delhi');
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -86,12 +85,7 @@ export default function ComparePage() {
             <h1 className="text-3xl font-bold font-headline">Compare Air Quality</h1>
             <p className="text-muted-foreground">See how two cities stack up against each other in real-time.</p>
         </div>
-      {isClient ? (
-        <div className="grid md:grid-cols-2 gap-8">
-            <ComparisonColumn city={city1} onCityChange={setCity1} />
-            <ComparisonColumn city={city2} onCityChange={setCity2} />
-        </div>
-      ) : (
+      {!isClient ? (
         <div className="grid md:grid-cols-2 gap-8">
             <div className="space-y-4">
                 <Skeleton className="h-12 w-full" />
@@ -105,6 +99,11 @@ export default function ComparePage() {
                 <Skeleton className="h-24 w-full" />
                 <Skeleton className="h-24 w-full" />
             </div>
+        </div>
+      ) : (
+        <div className="grid md:grid-cols-2 gap-8">
+            <ComparisonColumn initialCity='Bengaluru' />
+            <ComparisonColumn initialCity='Delhi' />
         </div>
       )}
     </div>
