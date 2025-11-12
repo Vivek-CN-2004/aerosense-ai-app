@@ -1,3 +1,5 @@
+
+'use client';
 import type { AqiData, HealthRecs, Pollutant } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -14,6 +16,7 @@ import {
   YAxis,
 } from "recharts"
 import { ChartTooltipContent } from '@/components/ui/chart';
+import { useState, useEffect } from 'react';
 
 
 function Section({ icon, title, children }: { icon: React.ReactNode, title: string, children: React.ReactNode }) {
@@ -35,7 +38,12 @@ function parseRecommendations(text: string) {
 }
 
 export function AqiDisplay({ data, recs }: { data: AqiData; recs: HealthRecs | null }) {
-    
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
+
     const weeklyData = [
         { date: 'Mon', aqi: Math.max(10, data.aqi - 30 + Math.random() * 10) },
         { date: 'Tue', aqi: Math.max(10, data.aqi - 20 + Math.random() * 5) },
@@ -59,7 +67,7 @@ export function AqiDisplay({ data, recs }: { data: AqiData; recs: HealthRecs | n
                 <p className="text-sm text-muted-foreground">Main Pollutants</p>
                 <p className="text-2xl font-bold">{data.mainPollutants}</p>
                  <p className="text-xs text-muted-foreground mt-2">
-                    Last updated: {new Date(data.recordedAt).toLocaleTimeString()}
+                    Last updated: {isClient ? new Date(data.recordedAt).toLocaleTimeString() : ''}
                 </p>
             </div>
         </div>
@@ -122,7 +130,7 @@ export function AqiDisplay({ data, recs }: { data: AqiData; recs: HealthRecs | n
                         <XAxis dataKey="date" />
                         <YAxis />
                         <Tooltip content={<ChartTooltipContent />} />
-                        <Area type="monotone" dataKey="aqi" stroke="hsl(var(--primary))" fillOpacity={1} fill="url(#colorAqi)" />
+                        <Area type="monotone" dataKey="aqi" stroke="hsl(var(--primary))" fill="url(#colorAqi)" />
                     </AreaChart>
                 </ResponsiveContainer>
             </div>
