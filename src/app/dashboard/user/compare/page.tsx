@@ -10,12 +10,24 @@ import type { AqiData } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { PollutantCard } from '../components/pollutant-card';
 
-function ComparisonColumn({ city, onSearch, isLoading, data }: { city: string; onSearch: (newCity: string) => void; isLoading: boolean; data: AqiData | null }) {
+function ComparisonColumn({ city, onCityChange }: { city: string; onCityChange: (newCity: string) => void; }) {
+  const [data, setData] = useState<AqiData | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
   const [searchCity, setSearchCity] = useState(city);
 
+  useEffect(() => {
+    async function fetchData() {
+      setIsLoading(true);
+      const result = await getAqiDataForCity(city);
+      setData(result);
+      setIsLoading(false);
+    }
+    fetchData();
+  }, [city]);
+  
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    onSearch(searchCity);
+    onCityChange(searchCity);
   };
 
   useEffect(() => {
@@ -66,48 +78,14 @@ function ComparisonColumn({ city, onSearch, isLoading, data }: { city: string; o
 export default function ComparePage() {
   const [city1, setCity1] = useState('Bengaluru');
   const [city2, setCity2] = useState('Delhi');
-  const [data1, setData1] = useState<AqiData | null>(null);
-  const [data2, setData2] = useState<AqiData | null>(null);
-  const [loading1, setLoading1] = useState(true);
-  const [loading2, setLoading2] = useState(true);
   const [isClient, setIsClient] = useState(false);
-  
-  const handleSearch1 = async (city: string) => {
-    setCity1(city);
-    setLoading1(true);
-    const result = await getAqiDataForCity(city);
-    setData1(result);
-    setLoading1(false);
-  };
 
-  const handleSearch2 = async (city: string) => {
-    setCity2(city);
-    setLoading2(true);
-    const result = await getAqiDataForCity(city);
-    setData2(result);
-    setLoading2(false);
-  };
-  
   useEffect(() => {
     setIsClient(true);
-    
-    const fetchInitialData = async () => {
-        setLoading1(true);
-        setLoading2(true);
-        const [result1, result2] = await Promise.all([
-            getAqiDataForCity('Bengaluru'),
-            getAqiDataForCity('Delhi')
-        ]);
-        setData1(result1);
-        setData2(result2);
-        setLoading1(false);
-        setLoading2(false);
-    };
-
-    fetchInitialData();
   }, []);
 
   if (!isClient) {
+    // Render nothing or a skeleton on the server
     return null;
   }
 
@@ -118,8 +96,8 @@ export default function ComparePage() {
             <p className="text-muted-foreground">See how two cities stack up against each other in real-time.</p>
         </div>
       <div className="grid md:grid-cols-2 gap-8">
-        <ComparisonColumn city={city1} onSearch={handleSearch1} isLoading={loading1} data={data1} />
-        <ComparisonColumn city={city2} onSearch={handleSearch2} isLoading={loading2} data={data2} />
+        <ComparisonColumn city={city1} onCityChange={setCity1} />
+        <ComparisonColumn city={city2} onCityChange={setCity2} />
       </div>
     </div>
   );
