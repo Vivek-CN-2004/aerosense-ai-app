@@ -38,7 +38,7 @@ export default function UserDashboardPage() {
 
   useEffect(() => {
     // On initial load, fetch data for a default city
-    fetchData('Bengaluru');
+    fetchData('Delhi');
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
