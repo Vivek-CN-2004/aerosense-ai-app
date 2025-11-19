@@ -4,7 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SidebarMenuItem, SidebarMenu } from '@/components/ui/sidebar';
-import { adminNavItems, userNavItems, type NavItem } from '@/config/site';
+import { userNavItems, type NavItem } from '@/config/site';
 import { cn } from '@/lib/utils';
 
 function MobileNav({
@@ -57,9 +57,7 @@ function DesktopNav({ navItems }: { navItems: NavItem[] }) {
 }
 
 export function DashboardNav({ isMobile }: { isMobile: boolean }) {
-  const pathname = usePathname();
-  const isAdmin = pathname.startsWith('/dashboard/admin');
-  const navItems = isAdmin ? adminNavItems : userNavItems;
+  const navItems = userNavItems;
 
   if (isMobile) {
     return <MobileNav navItems={navItems} />;

@@ -48,14 +48,9 @@ export default function LoginPage() {
             </div>
             <Input id="password" type="password" defaultValue="password" />
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Button type="submit" className="w-full" asChild>
-              <Link href="/dashboard/user">Login as User</Link>
+              <Link href="/dashboard/user">Login</Link>
             </Button>
-            <Button variant="secondary" className="w-full" asChild>
-              <Link href="/dashboard/admin">Login as Admin</Link>
-            </Button>
-          </div>
           <div className="mt-4 text-center text-sm">
             Don&apos;t have an account?{' '}
             <Link href="/register" className="underline">
