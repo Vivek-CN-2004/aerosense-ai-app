@@ -4,6 +4,7 @@ import {
   AreaChart,
   GitCompare,
   Lightbulb,
+  BookOpen,
 } from 'lucide-react';
 
 export type NavItem = {
@@ -33,5 +34,10 @@ export const userNavItems: NavItem[] = [
     title: 'Offline Estimator',
     href: '/dashboard/user/offline-estimator',
     icon: Lightbulb,
+  },
+  {
+    title: 'Know Your Air',
+    href: '/dashboard/user/education',
+    icon: BookOpen,
   },
 ];
