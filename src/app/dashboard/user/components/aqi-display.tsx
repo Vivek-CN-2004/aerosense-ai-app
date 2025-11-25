@@ -2,7 +2,6 @@
 import type { AqiData, HealthRecs, Pollutant } from '@/lib/types';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { PollutantCard } from './pollutant-card';
 import { BarChart, HeartPulse, ShieldCheck, List } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
@@ -89,7 +88,6 @@ export function AqiDisplay({ data, recs }: { data: AqiData; recs: HealthRecs | n
           <div className="border-b">
             <TabsList className="m-2">
               <TabsTrigger value="recommendations">Recommendations</TabsTrigger>
-              <TabsTrigger value="pollutants">Pollutants</TabsTrigger>
               <TabsTrigger value="trends">Weekly Trend</TabsTrigger>
             </TabsList>
           </div>
@@ -120,13 +118,7 @@ export function AqiDisplay({ data, recs }: { data: AqiData; recs: HealthRecs | n
                 <p>Loading recommendations...</p>
             )}
           </TabsContent>
-          <TabsContent value="pollutants" className="p-6">
-             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {data.pollutants.map((pollutant) => (
-                    <PollutantCard key={pollutant.name} pollutant={pollutant} />
-                ))}
-             </div>
-          </TabsContent>
+          
           <TabsContent value="trends" className="p-6">
             <h3 className="text-lg font-semibold mb-4">Last 7 Days AQI Trend</h3>
             <div className="h-[250px] w-full">
